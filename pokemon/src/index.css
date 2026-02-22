@@ -1,0 +1,371 @@
+/* =========================
+   Complete updated index.css
+   - Preserves original hover effect
+   - Responsive breakpoints
+   - Identical sprite sizes via --sprite-size
+   ========================= */
+
+/* ===== VARIABLES ===== */
+:root {
+  --sprite-size: 15rem; /* default sprite size on large screens */
+}
+
+/* ===== RESET & BASE STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Urbanist", sans-serif;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  width: 100%;
+  background-color: #eff3ff;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 900;
+}
+
+h1 {
+  font-size: 5.4rem;
+  font-weight: bold;
+  color: #000 !important;
+  text-align: center;
+}
+
+p,
+span {
+  font-size: 1.6rem;
+}
+
+li {
+  list-style: none;
+}
+
+span {
+  font-weight: bold;
+}
+
+/* ===== LAYOUT CONTAINERS ===== */
+.container {
+  max-width: 152rem;
+  margin: auto;
+  padding-left: 1.6rem;
+  padding-right: 1.6rem;
+}
+
+.grid-three-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  text-align: center;
+  margin: 3.2rem 0;
+  align-items: end;
+}
+
+header {
+  margin: 3.2rem 0;
+}
+
+.pokemon-search {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3.2rem;
+}
+
+.card-demo {
+  display: flex;
+  justify-content: center;
+}
+
+.card-demo .pokemon-card {
+  min-height: 32rem;
+}
+
+/* search input */
+input[type="text"] {
+  appearance: none;
+  border: none;
+  outline: none;
+  width: 32rem;
+  border-bottom: 0.2em solid #020d35;
+  background: rgba(233, 30, 99, 0.2);
+  border-radius: 0.2em 0.2em 0 0;
+  padding: 0.8em;
+  font-size: 1.6rem;
+  color: #000000;
+}
+
+/* cards grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-content: center;
+  align-items: center;
+  gap: 3.2rem;
+}
+
+/* ===== CARD STYLES ===== */
+.pokemon-card {
+  width: 36rem;
+  min-height: 42rem;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px,
+    rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+  background-color: #fff;
+  border-radius: 0.2rem;
+  padding: 1.6rem;
+  position: relative;
+  overflow: hidden; /* ensure before pseudo doesn't overflow */
+}
+
+/* ===== Original ::before & Hover Effect (PRESERVED) ===== */
+.pokemon-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  transform: rotate(180deg);
+  background-color: #ebfbf1;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  -webkit-border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  -moz-border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  -ms-border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  -o-border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.pokemon-card:hover::before {
+  -webkit-border-radius: 50% 50% 100% 0% / 99% 100% 0% 1%;
+  -moz-border-radius: 50% 50% 100% 0% / 99% 100% 0% 1%;
+  -ms-border-radius: 50% 50% 100% 0% / 99% 100% 0% 1%;
+  -o-border-radius: 50% 50% 100% 0% / 99% 100% 0% 1%;
+  transition: all 0.3s;
+}
+
+.pokemon-card:hover {
+  transform: scale(1.03);
+  transition: all 0.3s;
+  -webkit-transition: all 0.3s;
+  -moz-transition: all 0.3s;
+  -ms-transition: all 0.3s;
+  -o-transition: all 0.3s;
+  box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
+}
+
+/* ===== FIGURE & IMAGE (SPRITE) STYLING - IDENTICAL SIZES ===== */
+/* Ensure sprite container matches the sprite size so every card aligns */
+figure {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: var(--sprite-size);
+  filter: drop-shadow(0px 50px 100px rgba(50, 50, 93, 0.25));
+  margin: 0; /* reset default figure margin */
+}
+
+/* Use the existing class .pokemon-image for your img elements.
+   This forces identical box size and preserves aspect ratio with object-fit */
+.pokemon-image {
+  width: var(--sprite-size);
+  height: var(--sprite-size);
+  object-fit: contain; /* keep sprite ratio; letterbox as needed */
+  object-position: center;
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+/* ===== NAME / HIGHLIGHT / OTHER CARD CONTENT ===== */
+.pokemon-name {
+  font-size: 3.2rem;
+  text-align: center;
+  color: #000;
+  text-transform: capitalize;
+  margin-top: 2.4rem;
+}
+
+.pokemon-highlight {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1.6rem 0;
+}
+
+.pokemon-highlight p {
+  padding: 0.6rem 2.4rem;
+  background-color: #2ecc71;
+  border-radius: 20rem;
+  color: #fff;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+/* short-container (existing structure) */
+.short-container {
+  width: 65rem;
+}
+
+.short-container h1 {
+  margin-bottom: 3.2rem;
+}
+
+.short-container p {
+  margin-bottom: 1.6rem;
+}
+
+.short-container button {
+  padding: 0.6rem 0;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+/* Large Laptops / Smaller Desktops */
+@media (max-width: 1440px) {
+  .container {
+    max-width: 90%;
+  }
+  /* slightly reduce sprite on large laptop */
+  :root {
+    --sprite-size: 14rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .grid-three-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pokemon-card {
+    width: 100%;
+    max-width: 32rem;
+  }
+
+  .short-container {
+    width: 90%;
+  }
+
+  /* tablet sprite */
+  :root {
+    --sprite-size: 12rem;
+  }
+}
+
+/* Mobile Landscape / Small laptops */
+@media (max-width: 768px) {
+  html {
+    font-size: 56.25%; /* 1rem = 9px */
+  }
+
+  h1 {
+    font-size: 4rem;
+  }
+
+  .grid-three-cols,
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .pokemon-card {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  input[type="text"] {
+    width: 80%;
+    font-size: 1.4rem;
+  }
+
+  .pokemon-image {
+    /* keeps the image within card width on smaller screens */
+    max-width: 70%;
+    width: var(--sprite-size);
+    height: var(--sprite-size);
+  }
+
+  .short-container {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  /* mobile landscape sprite */
+  :root {
+    --sprite-size: 10rem;
+  }
+}
+
+/* Mobile Portrait (small phones) */
+@media (max-width: 480px) {
+  html {
+    font-size: 50%; /* 1rem = 8px */
+  }
+
+  h1 {
+    font-size: 3.2rem;
+  }
+
+  p,
+  span {
+    font-size: 1.4rem;
+  }
+
+  .pokemon-card {
+    padding: 1.2rem;
+  }
+
+  input[type="text"] {
+    width: 100%;
+  }
+
+  .pokemon-highlight p {
+    font-size: 1.2rem;
+    padding: 0.4rem 1.6rem;
+  }
+
+  /* mobile portrait sprite */
+  :root {
+    --sprite-size: 8rem;
+  }
+
+  /* ensure figure adapts */
+  figure {
+    height: var(--sprite-size);
+  }
+
+  .pokemon-image {
+    width: var(--sprite-size);
+    height: var(--sprite-size);
+  }
+}
+
+/* Extra-small devices: ensure no overflow and readable sizes */
+@media (max-width: 360px) {
+  :root {
+    --sprite-size: 7rem;
+  }
+  h1 {
+    font-size: 2.8rem;
+  }
+  p, span {
+    font-size: 1.3rem;
+  }
+}
